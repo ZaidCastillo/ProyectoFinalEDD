@@ -1,59 +1,67 @@
 import java.util.*;
-
+// Clase para implementar una estructura de grafos ponderados.
 public class GrafoTareas {
-    // El grafo se representa como un mapa de empleados a sus tareas asignadas
-    private Map<Integer, List<String>> adjList;
+    // El grafo almacena el objeto Tarea completo para acceder al tiempo.
+    private Map<Integer, List<Tarea>> adjList;
 
-    public GrafoTareas(HashMap<String, String> tareasAsignadas, ArbolBinario arbolBinario) {
+    // Constructor para establecer los nodos y aristas correspondientes.
+    public GrafoTareas(HashMap<String, String> tareasAsignadas, ColaPrioridad<Tarea> colaTareas, ArbolBinario arbolBinario) {
         this.adjList = new HashMap<>();
-        // Poblar el grafo con los empleados y sus tareas
+
         for (Map.Entry<String, String> entry : tareasAsignadas.entrySet()) {
             String tareaDesc = entry.getKey();
             String empleadoInfo = entry.getValue();
 
-            // Extraer el ID del empleado de la cadena de información
-            int idIndex = empleadoInfo.lastIndexOf("ID: ") + 4;
-            String idStr = empleadoInfo.substring(idIndex, empleadoInfo.length() - 1);
-            int empID = Integer.parseInt(idStr);
+            // Se busca la tarea original en la cola para obtener el objeto completo.
+            Optional<Tarea> tareaOpt = colaTareas.buscarTareaPorDescripcion(tareaDesc);
 
-            // Añadir la tarea a la lista de tareas del empleado
-            if (!adjList.containsKey(empID)) {
-                adjList.put(empID, new ArrayList<>());
+            // Si la tarea existe,se usa directamente.
+            if (tareaOpt.isPresent()) {
+                Tarea tareaExistente = tareaOpt.get();
+
+                // Se extrae el ID del empleado a analizar.
+                int idIndex = empleadoInfo.lastIndexOf("ID: ") + 4;
+                String idStr = empleadoInfo.substring(idIndex, empleadoInfo.length() - 1);
+                int empID = Integer.parseInt(idStr);
+
+                // Se inicializa la lista si es el primer registro para este empleado.
+                if (!adjList.containsKey(empID)) {
+                    adjList.put(empID, new ArrayList<>());
+                }
+
+                // Se añade el objeto Tarea completo a la lista del empleado.
+                adjList.get(empID).add(tareaExistente);
             }
-            adjList.get(empID).add(tareaDesc);
         }
     }
 
-    /**
-     * Realiza un recorrido BFS del grafo a partir de un empleado.
-     * Muestra las tareas asignadas a ese empleado.
-     *
-     * @param startId El ID del empleado desde donde iniciar el recorrido.
-     */
-    public void recorrerGrafoBFS(int startId) {
-        if (!adjList.containsKey(startId)) {
-            System.out.println("El empleado con ID " + startId + " no tiene tareas asignadas para recorrer.");
+
+//     Método para analizar las tareas de un empleado, calcular su carga de trabajo total
+//     y mostrar las tareas ordenadas por duración.
+    public void analizarCargaDeTrabajo(int empId) {
+        if (!adjList.containsKey(empId) || adjList.get(empId).isEmpty()) {
+            System.out.println("El empleado con ID " + empId + " no tiene tareas asignadas.");
             return;
         }
 
-        Queue<Integer> queue = new LinkedList<>();
-        Set<Integer> visited = new HashSet<>();
+        List<Tarea> tareas = adjList.get(empId);
+        int cargaTotal = 0;
 
-        queue.add(startId);
-        visited.add(startId);
+        // Se calculan la carga total sumando los tiempos de cada tarea.
+        for (Tarea tarea : tareas) {
+            cargaTotal += tarea.getTiempoEstimado();
+        }
 
-        System.out.println("\nRecorrido BFS de asignaciones desde el empleado con ID: " + startId);
+        // Se ordenan la lista de tareas de mayor a menor duración.
+        tareas.sort((t1, t2) -> Integer.compare(t2.getTiempoEstimado(), t1.getTiempoEstimado()));
 
-        while (!queue.isEmpty()) {
-            int currentEmpId = queue.poll();
-            System.out.println("- Empleado (ID: " + currentEmpId + ") tiene asignado:");
+        System.out.println("\n-Análisis de Carga de Trabajo para Empleado ID: " + empId + "-");
+        System.out.println("Carga total estimada: " + cargaTotal + " horas.");
+        System.out.println("Tareas asignadas (ordenadas por duración):");
 
-            if (adjList.containsKey(currentEmpId)) {
-                List<String> tareas = adjList.get(currentEmpId);
-                for (String tarea : tareas) {
-                    System.out.println("  -> Tarea: " + tarea);
-                }
-            }
+        for (Tarea tarea : tareas) {
+            // Se usa el método toString() en la clase Tarea.
+            System.out.println("  -> " + tarea);
         }
     }
 }

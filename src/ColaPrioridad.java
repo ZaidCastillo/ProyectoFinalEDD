@@ -1,17 +1,19 @@
 import java.util.Optional;
-
+// Clase para simular una cola basada en prioridad dada.
 public class ColaPrioridad<T extends Tarea> {
-
+    // Las tareas a ingresar se convierten en nodos de tipo tarea.
     private NodoPrioridad<Tarea> inicio;
     private NodoPrioridad<Tarea> fin;
     private int numElementos;
 
+    // Constructor para inicializar la cola sin datos predefinidos.
     public ColaPrioridad() {
         this.inicio = null;
         this.fin = null;
         this.numElementos = 0;
     }
 
+    // Método para insertar una tarea que convierte en nodo y organiza dentro de su estructura.
     public void push(Tarea data, int prioridad) {
         NodoPrioridad<Tarea> nodo = new NodoPrioridad<>(data, prioridad, null);
 
@@ -38,6 +40,7 @@ public class ColaPrioridad<T extends Tarea> {
         this.numElementos++;
     }
 
+    // Método que elimina la tarea que tiene mayor prioridad.
     public Optional<Tarea> pop(){
         Optional<Tarea> item = Optional.empty();
 
@@ -50,18 +53,12 @@ public class ColaPrioridad<T extends Tarea> {
         return item;
     }
 
-    public boolean hasNext() {
-        boolean next = false;
-        if (inicio != null) {
-            next = true;
-        }
-        return next;
-    }
-
+    // Método alterno a isEmpty que se usa para conocer la cantidad de empleados y para checar si está vacía la cola.
     public int size() {
         return this.numElementos;
     }
 
+    // Regresa la tarea por atender.
     public Optional<Tarea> peek() {
         if (this.inicio != null) {
             return Optional.of(this.inicio.getData());
@@ -70,6 +67,7 @@ public class ColaPrioridad<T extends Tarea> {
         }
     }
 
+    // Establece un toString para mostrar las tareas insertadas.
     public String toString() {
         StringBuilder sb = new StringBuilder();
         NodoPrioridad<Tarea> aux = inicio;
@@ -81,13 +79,12 @@ public class ColaPrioridad<T extends Tarea> {
         return sb.toString();
     }
 
+    // Método para realizar una busqueda basada en la descripción dada.
     public Optional<Tarea> buscarTareaPorDescripcion(String descripcion) {
         NodoPrioridad<Tarea> nodoActual = inicio;
         while (nodoActual != null) {
-            // Check if the Tarea has a getDescripcion method
-            if (nodoActual.getData() instanceof Tarea) {
+            if (nodoActual.getData() != null) {
                 Tarea tarea = nodoActual.getData();
-                // This assumes the Tarea class has a getDescripcion method
                 if (tarea.getDescripcion().equals(descripcion)) {
                     return Optional.of(tarea);
                 }

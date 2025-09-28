@@ -1,15 +1,15 @@
 import java.util.ArrayList;
 import java.util.List;
-
+// Clase a utilizar para albergar los empleados como nodos.
 public class ArbolBinario {
     Nodo raiz = null;
     private int numElementos = 0;
 
-    // Constructor para inicializar un árbol desde cero
+    // Constructor para inicializar un árbol desde cero.
     public ArbolBinario() {
     }
 
-    // Método para insertar Empleados al árbol dependiendo de la organización (tomando en cuenta el ID del empleado)
+    // Método para insertar Empleados al árbol dependiendo de la organización (tomando en cuenta el ID del empleado).
     public void insertarElemento(Empleado empleado) {
         Nodo nuevoNodo = new Nodo(empleado);
         if (this.raiz == null) {
@@ -48,16 +48,15 @@ public class ArbolBinario {
         numElementos++;
     }
 
-    // Metodo para verificar que el árbol no este vacío
+    // Metodo para verificar que el árbol no esté vacío.
     public boolean isEmpty() {
         return this.raiz == null;
     }
 
-    // Método para buscar un Empleado en el árbol, en caso de que no exista devuelve null
+    // Método para buscar un Empleado en el árbol, en caso de que no exista devuelve null.
     public Empleado buscarEmpleado(int id) {
         return buscar(this.raiz, id);
     }
-
     private Empleado buscar(Nodo actual, int id) {
         if (actual == null) return null;
         if (id == actual.getEmpleado().getID()) return actual.getEmpleado();
@@ -68,11 +67,10 @@ public class ArbolBinario {
         }
     }
 
-    // Método para recorrer el árbol en orden y mostrar los Empleados
+    // Método para recorrer el árbol en orden izquierdo, raíz y derecho, para mostrar los Empleados.
     public void inorden() {
         inordenRecorrer(this.raiz);
     }
-
     private void inordenRecorrer(Nodo nodo) {
         if (nodo != null) {
             inordenRecorrer(nodo.getHijoIzquierdo());
@@ -81,12 +79,11 @@ public class ArbolBinario {
         }
     }
 
-    // Método para eliminar un elemento
+    // Método para eliminar un elemento.
     public void eliminar(Empleado empleado) {
         raiz = eliminarElemento(raiz, empleado);
         numElementos--;
     }
-
     private Nodo eliminarElemento(Nodo actual, Empleado empleado) {
         if (actual == null) return null;
         int cmp = empleado.compareTo(actual.getEmpleado());
@@ -112,7 +109,6 @@ public class ArbolBinario {
         }
         return actual;
     }
-
     private Nodo encontrarMin(Nodo nodo) {
         while (nodo.getHijoIzquierdo() != null) {
             nodo = nodo.getHijoIzquierdo();
@@ -120,28 +116,17 @@ public class ArbolBinario {
         return nodo;
     }
 
-    // Método para indicar el número de Empleados añadidos al árbol
+    // Método para indicar el número de Empleados añadidos al árbol.
     public int size() {
         return this.numElementos;
     }
 
-    /**
-     * Obtiene una lista con todos los empleados del árbol binario.
-     *
-     * @return Una lista de objetos Empleado.
-     */
+    // Método usado para devolver una lista con todos los empleados que se han insertado.
     public List<Empleado> obtenerTodos() {
         List<Empleado> empleados = new ArrayList<>();
         obtenerTodosRec(raiz, empleados);
         return empleados;
     }
-
-    /**
-     * Método auxiliar recursivo para recorrer el árbol y añadir empleados a la lista.
-     *
-     * @param nodo El nodo actual en el recorrido.
-     * @param lista La lista donde se guardarán los empleados.
-     */
     private void obtenerTodosRec(Nodo nodo, List<Empleado> lista) {
         if (nodo != null) {
             obtenerTodosRec(nodo.getHijoIzquierdo(), lista);

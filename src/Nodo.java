@@ -1,3 +1,4 @@
+// Clase que actúa como nodo para ser manejado en el árbol binario
 public class Nodo {
     // El valor que tendrá el nodo será tipo Empleado
     private Empleado empleado;

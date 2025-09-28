@@ -1,4 +1,6 @@
+// Clase que simula una estructura de pila LIFO (Last In First Out).
 public class Pila {
+    // Utiliza nodos como punteros que indican el frente y detrás.
     Node front;
     Node rear;
 
@@ -27,6 +29,7 @@ public class Pila {
         }
 
     }
+
     // Función que devuelve el elemento introducido más recientemente.
     public String peek () {
         if (front == null) {
@@ -54,26 +57,7 @@ public class Pila {
         System.out.println("null");
     }
 
-    @Override
-    public String toString() {
-        // Si la cola está vacía, devuelve un mensaje
-        if (front == null) {
-            return "No hay errores por atender";
-        }
-        // Usa StringBuilder para construir la cadena de forma eficiente
-        StringBuilder sb = new StringBuilder();
-        Node temp = front;
-        // Recorre la cola y añade cada elemento a StringBuilder
-        while (temp != null) {
-            sb.append(temp.data);
-            if (temp.next != null) {
-                sb.append(" -> ");
-            }
-            temp = temp.next;
-        }
-        return sb.toString();
-    }
-
+    // Método para buscar sobre los nodos ingresados en función de su atributo "descripción"
     public boolean buscarFallaPorDescripcion(String descripcion) {
         Node temp = front;
         while (temp != null) {

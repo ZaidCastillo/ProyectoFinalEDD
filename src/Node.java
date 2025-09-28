@@ -1,3 +1,4 @@
+// Clase de nodo con datos necesarios para manejarse en la pila
 public class Node {
     String data;
     Node next;
