@@ -444,7 +444,7 @@ public class Main {
             try {
                 System.out.println("\n-ESTADÍSTICAS DE TRABAJO-");
                 System.out.println("1. Ver todas las Estadísticas (D.V.)");
-                System.out.println("2. Recorrido BFS del Grafo de Asignaciones");
+                System.out.println("2. Recorrido del Grafo de Asignaciones");
                 System.out.println("3. Volver al menú principal");
                 System.out.print("Selecciona una opción: ");
 
